@@ -4,6 +4,7 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 .kotlin
+.idea/vcs.xml
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
