@@ -16,7 +16,7 @@ class TopicTest {
     }
 
     @Test
-    void read() {
+    void testReadOutOfBounds() {
         Message m = new Message(new byte[]{1,2,3,4,5,6,7,8,9});
         Topic topic = new Topic("Test", 6);
         MessageLocation m1 = topic.add(m, "test");
