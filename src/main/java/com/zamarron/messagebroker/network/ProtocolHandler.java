@@ -1,0 +1,47 @@
+package com.zamarron.messagebroker.network;
+
+import com.zamarron.messagebroker.core.Message;
+import com.zamarron.messagebroker.core.MessageLocation;
+import com.zamarron.messagebroker.core.TopicManager;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+public class ProtocolHandler {
+    private final TopicManager topicManager;
+
+    public ProtocolHandler(TopicManager topicManager) {
+        this.topicManager = topicManager;
+    }
+
+
+    public String reply(String command) {
+        try {
+            String[] split = command.split(" ");
+            if (split[0].equals("create")) {
+                topicManager.createTopic(split[1], Integer.parseInt(split[2]));
+                return "success " + split[1] + " " + split[2] + " partitions";
+            }
+            if (split[0].equals("publish")) {
+                split = command.split(" ", 4);
+                Message m = new Message(split[3].getBytes());
+                MessageLocation loc = topicManager.getTopic(split[1]).add(m, split[2]);
+                return "success " + split[1] + " " + loc.partition() + " " + loc.offset();
+            }
+            if (split[0].equals("read")) {
+                if (Integer.parseInt(split[3]) > topicManager.getTopic(split[1]).getPartitionSize(Integer.parseInt(split[2])) - 1) {
+                    return "null";
+                }
+                Message m = topicManager.getTopic(split[1]).read(Integer.parseInt(split[2]), Integer.parseInt(split[3]));
+                String message = new String(m.payload(), StandardCharsets.UTF_8);
+                return "success " + message;
+            }
+        }
+        catch (Exception e) {
+            return "Error: " + e.getMessage();
+        }
+
+        return "Error: command not recognized";
+    }
+
+}
