@@ -1,4 +1,4 @@
-package com.zamarron.messagebroker;
+package com.zamarron.messagebroker.core;
 
 import org.junit.jupiter.api.Test;
 
