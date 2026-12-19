@@ -25,4 +25,8 @@ public class Topic {
         return partitions.get(partitionNum).read(offset);
     }
 
+    public int getPartitionSize(int partitionNum){
+        return partitions.get(partitionNum).getSize();
+    }
+
 }

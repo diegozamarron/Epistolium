@@ -14,4 +14,8 @@ public class Partition {
     public Message read(int n){
         return messages.get(n);
     }
+
+    public int getSize(){
+        return messages.size();
+    }
 }
