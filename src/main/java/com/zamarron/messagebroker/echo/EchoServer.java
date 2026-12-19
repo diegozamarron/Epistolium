@@ -10,15 +10,20 @@ import java.net.Socket;
 public class EchoServer {
 
     public static void main(String[] args) throws IOException {
-        ServerSocket server = new ServerSocket(9092);
-        System.out.println("EchoServer started");
-        Socket client = server.accept();
-        System.out.println("Client accepted");
-        BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
-        PrintWriter out = new PrintWriter(client.getOutputStream(), true);
-        String line = in.readLine();
-        System.out.println("Server received: " + line);
-        out.println(line);
+        try(ServerSocket server = new ServerSocket(9092)) {
+            System.out.println("EchoServer started");
+            try (Socket client = server.accept()) {
+                System.out.println("Client accepted");
+                BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+                PrintWriter out = new PrintWriter(client.getOutputStream(), true);
+                String line = in.readLine();
+                while (line != null) {
+                    System.out.println("Server received: " + line);
+                    out.println(line);
+                    line = in.readLine();
+                }
+            }
+        }
     }
 
 }

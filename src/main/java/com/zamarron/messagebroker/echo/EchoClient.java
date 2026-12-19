@@ -9,12 +9,14 @@ import java.net.Socket;
 public class EchoClient {
 
     static void main(String args[]) throws IOException {
-        Socket socket = new Socket("localhost", 9092);
-        System.out.println("Connected to Server");
-        PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        out.println("hello");
-        String line = in.readLine();
-        System.out.println("Client received: " + line);
+        try (Socket socket = new Socket("localhost", 9092);) {
+            System.out.println("Connected to Server");
+            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            out.println("hello");
+            out.println("not null");
+            String line = in.readLine();
+            System.out.println("Client received: " + line);
+        }
     }
 }
