@@ -7,6 +7,9 @@ public class TopicManager {
     private final Map<String, Topic> topics = new HashMap<>();
 
     public void createTopic(String topicName, int partitions) {
+        if (partitions < 1) {
+            throw new IllegalArgumentException("topic must have at least one partition");
+        }
         if(topics.containsKey(topicName)) {
             throw new IllegalArgumentException(topicName + " already exists");
         }

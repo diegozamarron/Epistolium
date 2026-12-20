@@ -37,7 +37,7 @@ class ProtocolHandlerTest {
         TopicManager topicManager = new TopicManager();
         ProtocolHandler protocolHandler = new ProtocolHandler(topicManager);
         protocolHandler.reply("create test 1");
-        protocolHandler.reply("publish fake key message");
+        protocolHandler.reply("publish test key message");
         assertEquals("null", protocolHandler.reply("read test 0 1"));
     }
 
@@ -46,7 +46,7 @@ class ProtocolHandlerTest {
         TopicManager topicManager = new TopicManager();
         ProtocolHandler protocolHandler = new ProtocolHandler(topicManager);
         protocolHandler.reply("create test 1");
-        protocolHandler.reply("publish fake key message");
+        protocolHandler.reply("publish test key message");
         assertEquals("Error: Index 1 out of bounds for length 1", protocolHandler.reply("read test 1 0"));
     }
 
@@ -55,6 +55,13 @@ class ProtocolHandlerTest {
         TopicManager topicManager = new TopicManager();
         ProtocolHandler protocolHandler = new ProtocolHandler(topicManager);
         assertEquals("Error: command not recognized", protocolHandler.reply("test"));
+    }
+
+    @Test
+    void testZeroPartitions(){
+        TopicManager topicManager = new TopicManager();
+        ProtocolHandler protocolHandler = new ProtocolHandler(topicManager);
+        assertEquals("Error: topic must have at least one partition", protocolHandler.reply("create test 0"));
     }
 
 }
