@@ -1,11 +1,10 @@
-package com.zamarron.messagebroker.network;
+package com.zamarron.epistolium.network;
 
-import com.zamarron.messagebroker.core.Message;
-import com.zamarron.messagebroker.core.MessageLocation;
-import com.zamarron.messagebroker.core.TopicManager;
+import com.zamarron.epistolium.core.Message;
+import com.zamarron.epistolium.core.MessageLocation;
+import com.zamarron.epistolium.core.TopicManager;
 
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 public class ProtocolHandler {
     private final TopicManager topicManager;

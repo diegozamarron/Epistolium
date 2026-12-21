@@ -1,6 +1,6 @@
-package com.zamarron.messagebroker.network;
+package com.zamarron.epistolium.network;
 
-import com.zamarron.messagebroker.core.TopicManager;
+import com.zamarron.epistolium.core.TopicManager;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

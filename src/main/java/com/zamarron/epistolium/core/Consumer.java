@@ -1,4 +1,4 @@
-package com.zamarron.messagebroker.core;
+package com.zamarron.epistolium.core;
 
 public class Consumer {
     private int offset = 0;

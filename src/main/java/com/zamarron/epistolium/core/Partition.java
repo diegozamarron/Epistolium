@@ -1,4 +1,4 @@
-package com.zamarron.messagebroker.core;
+package com.zamarron.epistolium.core;
 
 import java.util.ArrayList;
 import java.util.List;

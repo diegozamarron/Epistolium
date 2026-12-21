@@ -1,4 +1,4 @@
-package com.zamarron.messagebroker.core;
+package com.zamarron.epistolium.core;
 
 import java.util.HashMap;
 import java.util.Map;

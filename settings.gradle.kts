@@ -1,1 +1,1 @@
-rootProject.name = "MessageBroker"
+rootProject.name = "Epistolium"
