@@ -1,4 +1,5 @@
 # Epistolium
+[![Tests](https://github.com/diegozamarron/Epistolium/actions/workflows/test.yml/badge.svg)](https://github.com/diegozamarron/Epistolium/actions/workflows/test.yml)
 
 Log-based message broker that communicates messages over TCP using a custom protocol. Built as a way to learn Java and networking. Inspired by Kafka.
 
