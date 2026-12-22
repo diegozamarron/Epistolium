@@ -72,4 +72,14 @@ class ProtocolHandlerTest {
         assertEquals("success test 99 partitions", protocolHandler.reply("create test 99"));
     }
 
+    @Test
+    void testIncompleteCommand(){
+        TopicManager topicManager = new TopicManager();
+        ProtocolHandler protocolHandler = new ProtocolHandler(topicManager);
+        assertEquals("Error: create needs <topic> <partitions>", protocolHandler.reply("create test"));
+        protocolHandler.reply("create test 1");
+        assertEquals("Error: publish needs <topic> <key> <message>", protocolHandler.reply("publish test key"));
+        assertEquals("Error: read needs <topic> <partition> <offset>", protocolHandler.reply("read test 0"));
+    }
+
 }

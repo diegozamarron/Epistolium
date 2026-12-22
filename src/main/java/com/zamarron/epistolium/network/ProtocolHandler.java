@@ -23,6 +23,9 @@ public class ProtocolHandler {
         try {
             String[] split = command.split(" ");
             if (split[0].equals("create")) {
+                if (split.length < 3) {
+                    throw new IllegalArgumentException("create needs <topic> <partitions>");
+                }
                 if (Integer.parseInt(split[2]) > 99){
                     throw new IllegalArgumentException("topic cannot have more than 99 partitions");
                 }
@@ -30,12 +33,18 @@ public class ProtocolHandler {
                 return "success " + split[1] + " " + split[2] + " partitions";
             }
             if (split[0].equals("publish")) {
+                if (split.length < 4) {
+                    throw new IllegalArgumentException("publish needs <topic> <key> <message>");
+                }
                 split = command.split(" ", 4);
                 Message m = new Message(split[3].getBytes());
                 MessageLocation loc = topicManager.getTopic(split[1]).add(m, split[2]);
                 return "success " + split[1] + " " + loc.partition() + " " + loc.offset();
             }
             if (split[0].equals("read")) {
+                if (split.length < 4) {
+                    throw new IllegalArgumentException("read needs <topic> <partition> <offset>");
+                }
                 if (Integer.parseInt(split[3]) > topicManager.getTopic(split[1]).getPartitionSize(Integer.parseInt(split[2])) - 1) {
                     return "null";
                 }
