@@ -74,6 +74,17 @@ try (Consumer consumer = new Consumer("localhost", 9092, "exampleTopic", 0)) {
 - `Producer` handles creating topics and publishing messages.
 - `Consumer` handles reading from a topic and partition number.
 
+## Protocol
+
+| Client sends| Broker replies|
+| ---| ---|
+|`create <topic> <partitions>`|`success <topic> <partitions> partitions`|
+|`publish <topic> <key> <message>`|`success <topic> <partition> <offset>`|
+|`read <topic> <partition> <offset>`|`success <message>` or `null`|
+|anything invalid| `Error: <reason>`|
+
+Notes: `<message>` can contain spaces while other fields can't. A read with nothing returns the word `null`.
+
 ## Design decisions
 
 - I elected to make this system a log rather than a queue, as I wanted to preserve old messages in case they need to be read again.
