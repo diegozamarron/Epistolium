@@ -99,3 +99,4 @@ Notes: `<message>` can contain spaces while other fields can't. A read with noth
 - `Consumer` starts at 0 each time and never remembers its offset.
 - Messages are text only and newlines break the protocol.
 - Ordering is per partition and not topic wide.
+- A client sending a long line can exhaust memory.
