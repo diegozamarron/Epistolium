@@ -3,8 +3,12 @@ package com.zamarron.epistolium.core;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Creates topics and looks them up by name. */
+
 public class TopicManager {
     private final Map<String, Topic> topics = new HashMap<>();
+
+    /** Creates a topic using a name and a number of partitions. The partition count must be between 1 and 99; throws an error if a topic already exists. */
 
     public void createTopic(String topicName, int partitions) {
         if (partitions < 1) {
@@ -13,9 +17,11 @@ public class TopicManager {
         if(topics.containsKey(topicName)) {
             throw new IllegalArgumentException(topicName + " already exists");
         }
-        Topic topic = new Topic(topicName, partitions);
+        Topic topic = new Topic(partitions);
         topics.put(topicName, topic);
     }
+
+    /** Returns a topic by name. */
 
     public Topic getTopic(String topicName) {
         if(!topics.containsKey(topicName)) {

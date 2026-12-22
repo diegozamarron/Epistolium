@@ -1,5 +1,7 @@
 package com.zamarron.epistolium.core;
 
+/** Encapsulates a byte array and copies it to prevent modification. */
+
 public record Message(byte[] payload) {
 
     public Message {

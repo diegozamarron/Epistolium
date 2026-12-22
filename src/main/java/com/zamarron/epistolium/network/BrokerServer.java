@@ -7,14 +7,18 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
 
+/** Starts a TCP server with a port and passes incoming requests to ProtocolHandler. */
+
 public class BrokerServer {
-    private final int port;
     private final ServerSocket serverSocket;
 
+    /** Initializes a new ServerSocket using a given port. */
+
     public BrokerServer(int port) throws IOException {
-        this.port = port;
         serverSocket = new ServerSocket(port);
     }
+
+    /** Starts a new server with its own TopicManager and ProtocolHandler. */
 
     public void start() throws IOException {
         final TopicManager topicManager = new TopicManager();
@@ -38,9 +42,13 @@ public class BrokerServer {
         }
     }
 
+    /** Stops the server. */
+
     public void stop() throws IOException {
         serverSocket.close();
     }
+
+    /** Returns the local port of the server. */
 
     public int getPort() {
         return serverSocket.getLocalPort();

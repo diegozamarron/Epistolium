@@ -7,12 +7,16 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Arrays;
 
+/** Client that connects to a server and handles reading Messages. */
+
 public class Consumer implements AutoCloseable {
     private int offset;
     private final String topicName;
     private final int partitionNum;
     private final BufferedReader in;
     private final PrintWriter out;
+
+    /** Creates a new client that connects to the server using a host and a port. It then stores a topic name and partition number to enable reading. */
 
     public Consumer(String host, int port, String topicName, int partitionNum) throws IOException {
         offset = 0;
@@ -22,6 +26,8 @@ public class Consumer implements AutoCloseable {
         out = new PrintWriter(socket.getOutputStream(), true);
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
     }
+
+    /** Reads a message from the server and returns it as a String using stored topic name and partition number. Advances to next message on successful read and returns null when there is no new message. */
 
     public String read() throws IOException {
         out.println("read " + topicName + " " + partitionNum + " " + offset);

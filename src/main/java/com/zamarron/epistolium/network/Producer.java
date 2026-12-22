@@ -8,9 +8,13 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
+/** Client that connects to a server and handles creating topics and publishing messages. */
+
 public class Producer implements AutoCloseable {
     private final PrintWriter out;
     private final BufferedReader in;
+
+    /** Creates a new client that connects to the server using a host and a port. */
 
     public Producer(String host, int port) throws IOException {
         Socket socket = new Socket(host, port);
@@ -18,6 +22,8 @@ public class Producer implements AutoCloseable {
         out = new PrintWriter(socket.getOutputStream(), true);
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
     }
+
+    /** Sends command to server to create a topic using a name and a partition count. */
 
     public void createTopic(String topicName, int partitionCount) throws IOException {
         out.println("create " + topicName + " " + partitionCount);
@@ -30,6 +36,8 @@ public class Producer implements AutoCloseable {
             throw new IllegalArgumentException(line);
         }
     }
+
+    /** Publishes a message to the server using a topic name, key, and message. Returns a MessageLocation object. */
 
     public MessageLocation publish(String topicName, String key, String message) throws IOException {
         out.println("publish " + topicName + " " + key + " " + message);

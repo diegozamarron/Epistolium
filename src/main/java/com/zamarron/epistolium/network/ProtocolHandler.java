@@ -6,13 +6,18 @@ import com.zamarron.epistolium.core.TopicManager;
 
 import java.nio.charset.StandardCharsets;
 
+/** Handles execution of commands and sends replies back. */
+
 public class ProtocolHandler {
     private final TopicManager topicManager;
+
+    /** Creates new ProtocolHandler that takes a TopicManager object. */
 
     public ProtocolHandler(TopicManager topicManager) {
         this.topicManager = topicManager;
     }
 
+    /** Receives a command as a String then returns a reply. */
 
     public String reply(String command) {
         try {
