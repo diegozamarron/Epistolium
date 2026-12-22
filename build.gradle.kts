@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    application
 }
 
 group = "com.zamarron"
@@ -17,4 +18,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+application {
+    mainClass = "com.zamarron.epistolium.network.BrokerServer"
 }
