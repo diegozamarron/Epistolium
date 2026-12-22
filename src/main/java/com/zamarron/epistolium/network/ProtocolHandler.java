@@ -18,6 +18,9 @@ public class ProtocolHandler {
         try {
             String[] split = command.split(" ");
             if (split[0].equals("create")) {
+                if (Integer.parseInt(split[2]) > 99){
+                    throw new IllegalArgumentException("topic cannot have more than 99 partitions");
+                }
                 topicManager.createTopic(split[1], Integer.parseInt(split[2]));
                 return "success " + split[1] + " " + split[2] + " partitions";
             }

@@ -83,7 +83,7 @@ try (Consumer consumer = new Consumer("localhost", 9092, "exampleTopic", 0)) {
 |`read <topic> <partition> <offset>`|`success <message>` or `null`|
 |anything invalid| `Error: <reason>`|
 
-Notes: `<message>` can contain spaces while other fields can't. A read with nothing returns the word `null`.
+Notes: `<message>` can contain spaces while other fields can't. A read with nothing returns the word `null`. `<partiton>` must be between 1 and 99.
 
 ## Design decisions
 

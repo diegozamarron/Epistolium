@@ -64,4 +64,12 @@ class ProtocolHandlerTest {
         assertEquals("Error: topic must have at least one partition", protocolHandler.reply("create test 0"));
     }
 
+    @Test
+    void testMoreThan99Partitions(){
+        TopicManager topicManager = new TopicManager();
+        ProtocolHandler protocolHandler = new ProtocolHandler(topicManager);
+        assertEquals("Error: topic cannot have more than 99 partitions", protocolHandler.reply("create test 100"));
+        assertEquals("success test 99 partitions", protocolHandler.reply("create test 99"));
+    }
+
 }
