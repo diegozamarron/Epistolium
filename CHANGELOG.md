@@ -1,7 +1,12 @@
 # Changelog
 
+## v0.3-concurrency
+- Added a way for the server to send incoming clients into threads
+- Made Partition and TopicManager thread safe
+- stop() now closes all open client connections
+
 ## v0.2-networking
-- added a TCP server
+- Added a TCP server
 - Added consumer and producer classes
 - Added a protocol handler to turn incoming commands into replies
 

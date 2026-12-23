@@ -6,7 +6,7 @@ Log-based message broker that communicates messages over TCP using a custom prot
 ## Status
 - [X] Phase 1: in-memory messaging
 - [X] Phase 2: networking
-- [ ] Phase 3: concurrency
+- [x] Phase 3: concurrency
 - [ ] Phase 4: persistence
 - [ ] Phase 5: reliability
 - [ ] Phase 6: benchmarks
@@ -90,10 +90,10 @@ Notes: `<message>` can contain spaces while other fields can't. A read with noth
 - I elected to make this system a log rather than a queue, as I wanted to preserve old messages in case they need to be read again.
 - I opted to have each `Consumer` track its own offset so it can reread from any point.
 - I chose a text line protocol as it was easier to debug.
+- I chose to have clients run on virtual threads as they cost very little and the program can handle more idle clients.
 
 ## Known limitations
 
-- Only one client is served at a time.
 - Messages are currently kept in memory so they are lost on restart and never deleted.
 - Read messages are not marked or acknowledged.
 - `Consumer` starts at 0 each time and never remembers its offset.
