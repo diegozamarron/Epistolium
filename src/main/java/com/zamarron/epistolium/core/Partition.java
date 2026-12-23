@@ -9,18 +9,18 @@ public class Partition {
     final private List<Message> messages = new ArrayList<>();
 
     /** Adds a message and returns the offset it was stored at. */
-    public int append(Message m){
+    public synchronized int append(Message m){
         messages.add(m);
         return messages.size()-1;
     }
 
     /** Returns a Message given its offset. */
-    public Message read(int n){
+    public synchronized Message read(int n){
         return messages.get(n);
     }
 
     /** Returns the number of messages it has. */
-    public int getSize(){
+    public synchronized int getSize(){
         return messages.size();
     }
 }

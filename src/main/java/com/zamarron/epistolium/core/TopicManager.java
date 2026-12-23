@@ -10,7 +10,7 @@ public class TopicManager {
 
     /** Creates a topic using a name and a number of partitions. The partition count must be between 1 and 99; throws an error if a topic already exists. */
 
-    public void createTopic(String topicName, int partitions) {
+    public synchronized void createTopic(String topicName, int partitions) {
         if (partitions < 1) {
             throw new IllegalArgumentException("topic must have at least one partition");
         }
@@ -23,7 +23,7 @@ public class TopicManager {
 
     /** Returns a topic by name. */
 
-    public Topic getTopic(String topicName) {
+    public synchronized Topic getTopic(String topicName) {
         if(!topics.containsKey(topicName)) {
             throw new IllegalArgumentException(topicName + " does not exist");
         }

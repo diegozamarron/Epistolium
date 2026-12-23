@@ -62,6 +62,7 @@ class  PartitionTest {
                     return;
                 }
                 for (int j = 0; j < 1000; j++) {
+                    // what we are racing
                     offsets.add(test.append(m));
                 }
             });

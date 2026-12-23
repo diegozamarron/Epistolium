@@ -4,7 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -32,38 +35,48 @@ class TopicManagerTest {
     }
 
     @Test
-    void testRaceConditionsForCreatingTopic() {
-        // gate that opens when counted down once
-        CountDownLatch gate = new CountDownLatch(1);
-        List<Thread> threads = new ArrayList<Thread>();
-        TopicManager topicManager = new TopicManager();
-        Message m = new Message(new byte[]{1,2,3});
+    void testRaceConditionsForCreatingTopic() throws InterruptedException {
+        // thread safe counter
+        AtomicInteger success = new AtomicInteger();
+        AtomicInteger failure = new AtomicInteger();
+        for (int i = 0; i < 500; i++) {
+            TopicManager topicManager = new TopicManager();
+            // gate that opens when counted down once
+            CountDownLatch gate = new CountDownLatch(1);
+            List<Thread> threads = new ArrayList<Thread>();
 
-        for(int i = 0; i < 8; i++) {
-            // creates inactive thread
-            Thread t = Thread.ofVirtual().unstarted(() -> {
-                try {
-                    // blocks thread until gate opens
-                    gate.await();
-                } catch (InterruptedException e) {
-                    return;
-                }
-                for (int j = 0; j < 1000; j++) {
+            for(int j = 0; j < 8; j++) {
+                // creates inactive thread
+                Thread t = Thread.ofVirtual().unstarted(() -> {
+                    try {
+                        // blocks thread until gate opens
+                        gate.await();
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    // what we are racing
+                    try {
+                        topicManager.createTopic("Test", 1);
+                        success.incrementAndGet();
+                    } catch (IllegalArgumentException e) {
+                        failure.incrementAndGet();
+                    }
+                });
+                threads.add(t);
+                t.start();
+            }
 
-                }
-            });
-            threads.add(t);
-            t.start();
+            // open the gate
+            gate.countDown();
+
+            for(Thread t : threads){
+                // waits for all threads to finish before checking results
+                t.join();
+            }
         }
 
-        // open the gate
-        gate.countDown();
-
-        for(Thread t : threads){
-            // waits for all threads to finish before checking results
-
-        }
-
+        assertEquals(500, success.get());
+        assertEquals(3500, failure.get());
 
     }
 
