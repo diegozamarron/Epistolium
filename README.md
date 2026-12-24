@@ -18,7 +18,7 @@ Log-based message broker that communicates messages over TCP using a custom prot
 - Start the server `./gradlew run`
 
 
-```
+```java
 //How to use Producer class
 
 //Producer(String host, int port) Note: server must already be running or else new Producer fails.
